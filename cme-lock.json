@@ -3,7 +3,7 @@
   "lock": 1,
   "ports": {
     "alef": {
-      "commit": "5f5e1fe23b6bbd98628173b0a2d86fc521c7493a",
+      "commit": "0331a1ae794da2b50f0f976ca5131e1624d51f26",
       "url": "https://github.com/j4niwzis/alef.git"
     },
     "boost": {
