@@ -21,10 +21,10 @@
 # archive/<ref>.tar.gz: the generated one is made on request, and when the
 # compression behind it changed every digest pinned against it broke at once.
 # A file uploaded to a release is stored as it was uploaded.
-set(CME_PINNED "v0.2.23")
-set(CME_PINNED_SHA256 "954cb9a1a4abb22c8e0432328ab538dd84e65538287ab0ccfc2366c05ee1acaa")
+set(CME_PINNED "v0.2.73")
+set(CME_PINNED_SHA256 "d29de68546479a0eef360be85fb8df991e63e4f009ec8a0d455788595826ce90")
 set(CME_PINNED_URL
-  "https://github.com/j4niwzis/cmake-everywhere/releases/download/v0.2.23/cmake-everywhere-0.2.23.tar.gz")
+  "https://github.com/j4niwzis/cmake-everywhere/releases/download/v0.2.73/cmake-everywhere-0.2.73.tar.gz")
 if(NOT "${CME_PIN_APPLIED}" STREQUAL "${CME_PINNED}")
   set(CME_VERSION "${CME_PINNED}" CACHE STRING
     "cmake-everywhere release" FORCE)
