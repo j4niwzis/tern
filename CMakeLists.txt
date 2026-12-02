@@ -19,7 +19,7 @@ endif()
 # splice: the variant tern's stanzas and answers are held in, and the
 # visiting. The family's step count (tern's, chevron's and alef's), so that
 # all of them share one std.
-set(SPLICE_CONSTEXPR_STEPS 300000000 CACHE STRING
+set(SPLICE_CONSTEXPR_STEPS 100000000 CACHE STRING
   "clang's -fconstexpr-steps for splice, as tern and its family set it")
 cme_declare_port(NAME splice PROVIDES splice
   GITHUB_REPOSITORY j4niwzis/splice
@@ -52,7 +52,7 @@ cme_options(alef "ALEF_TESTS OFF")
 # with what they import -- not alef's segmentation, collation or confusables.
 cme_find_package(alef COMPONENTS precis idna REQUIRED)
 
-set(TERN_CONSTEXPR_STEPS 300000000 CACHE STRING
+set(TERN_CONSTEXPR_STEPS 100000000 CACHE STRING
   "clang's -fconstexpr-steps for tern and what imports it")
 
 # One module to a target. The PUBLIC option is a usage requirement of every
@@ -68,9 +68,39 @@ target_sources(tern PUBLIC FILE_SET CXX_MODULES BASE_DIRS src
   FILES src/crypto.cc src/sasl.cc src/jid.cc src/stream.cc src/srv.cc src/tern.cc)
 target_compile_features(tern PUBLIC cxx_std_26)
 target_link_libraries(tern PUBLIC alef chevron splice Boost::pfr)
-target_compile_options(tern PUBLIC
-  $<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-fconstexpr-steps=${TERN_CONSTEXPR_STEPS}>
-  $<$<AND:$<COMPILE_LANG_AND_ID:CXX,Clang>,$<VERSION_GREATER_EQUAL:$<CXX_COMPILER_VERSION>,23>>:-fno-experimental-new-constant-interpreter>)
+# Its constexpr flags, with the old constant interpreter alef needs.
+set(tern_constexpr_flags
+  "$<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-fconstexpr-steps=${TERN_CONSTEXPR_STEPS}>"
+  "$<$<AND:$<COMPILE_LANG_AND_ID:CXX,Clang>,$<VERSION_GREATER_EQUAL:$<CXX_COMPILER_VERSION>,23>>:-fno-experimental-new-constant-interpreter>")
+target_compile_options(tern PUBLIC ${tern_constexpr_flags})
+# The same flags put on its dependencies, in place of their own -- found
+# built here or installed -- so that whatever links it takes one set, its
+# own; said again in its installed package (EXTRA), for a consumer that finds
+# it there.
+set(tern_constexpr_on [=[
+foreach(dependency IN ITEMS @deps@)
+  if(TARGET ${dependency})
+    get_target_property(aliased ${dependency} ALIASED_TARGET)
+    if(aliased)
+      set(dependency ${aliased})
+    endif()
+    get_target_property(options ${dependency} INTERFACE_COMPILE_OPTIONS)
+    if(NOT options)
+      set(options "")
+    endif()
+    list(FILTER options EXCLUDE REGEX "constexpr-steps|new-constant-interpreter")
+    list(APPEND options @flags@)
+    set_target_properties(${dependency} PROPERTIES INTERFACE_COMPILE_OPTIONS "${options}")
+  endif()
+endforeach()
+]=])
+set(deps "alef alef_precis alef_idna chevron splice")
+set(flags "")
+foreach(flag IN LISTS tern_constexpr_flags)
+  string(APPEND flags " \"${flag}\"")
+endforeach()
+string(CONFIGURE "${tern_constexpr_on}" tern_constexpr_on @ONLY)
+cmake_language(EVAL CODE "${tern_constexpr_on}")
 
 # The names the targets used to have, each the one library now.
 add_library(tern::tern ALIAS tern)
@@ -117,5 +147,5 @@ if(TERN_INSTALL)
   foreach(name IN ITEMS crypto sasl stream jid srv)
     list(APPEND tern_aliases tern::${name} tern_${name})
   endforeach()
-  cme_install_package(tern ALIASES ${tern_aliases})
+  cme_install_package(tern ALIASES ${tern_aliases} EXTRA "${tern_constexpr_on}")
 endif()
