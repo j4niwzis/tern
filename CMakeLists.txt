@@ -23,7 +23,7 @@ set(SPLICE_CONSTEXPR_STEPS 300000000 CACHE STRING
   "clang's -fconstexpr-steps for splice, as tern and its family set it")
 cme_declare_port(NAME splice PROVIDES splice
   GITHUB_REPOSITORY j4niwzis/splice
-  GIT_TAG e6c656ec5153e2be09ed8308b94fd82f7d8a7094
+  GIT_TAG 6a070665884b39cac2b209d7c14dd91b34d994c6
   LICENSE GPL-3.0-only
   TARGETS splice)
 cme_options(splice "SPLICE_TESTS OFF")
@@ -36,7 +36,7 @@ cme_find_package(splice REQUIRED)
 # -DCPM_chevron_SOURCE=<path> and -DCPM_alef_SOURCE=<path>.
 cme_declare_port(NAME chevron PROVIDES chevron
   GITHUB_REPOSITORY j4niwzis/chevron
-  GIT_TAG 8fe6b2305f1904c1f542c8692b29f9725e7f4a2d
+  GIT_TAG d651212b203a4ab70d9c5a51e1b7fe4bd4749b9d
   LICENSE AGPL-3.0-only
   TARGETS chevron)
 cme_options(chevron "CHEVRON_TESTS OFF")
@@ -44,7 +44,7 @@ cme_find_package(chevron REQUIRED)
 
 cme_declare_port(NAME alef PROVIDES alef
   GITHUB_REPOSITORY j4niwzis/alef
-  GIT_TAG 931e490378ededa455c8f2a85cf047aa4c968d0b
+  GIT_TAG a5c4e1849ac4bb2df7fda9aedc2a705a719794ea
   LICENSE AGPL-3.0-only
   TARGETS alef)
 cme_options(alef "ALEF_TESTS OFF")
