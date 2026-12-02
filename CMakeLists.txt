@@ -19,7 +19,7 @@ endif()
 # splice: the variant tern's stanzas and answers are held in, and the
 # visiting. The family's step count (tern's, chevron's and alef's), so that
 # all of them share one std.
-set(SPLICE_CONSTEXPR_STEPS 100000000 CACHE STRING
+set(SPLICE_CONSTEXPR_STEPS 300000000 CACHE STRING
   "clang's -fconstexpr-steps for splice, as tern and its family set it")
 cme_declare_port(NAME splice PROVIDES splice
   GITHUB_REPOSITORY j4niwzis/splice
@@ -52,7 +52,7 @@ cme_options(alef "ALEF_TESTS OFF")
 # with what they import -- not alef's segmentation, collation or confusables.
 cme_find_package(alef COMPONENTS precis idna REQUIRED)
 
-set(TERN_CONSTEXPR_STEPS 100000000 CACHE STRING
+set(TERN_CONSTEXPR_STEPS 300000000 CACHE STRING
   "clang's -fconstexpr-steps for tern and what imports it")
 
 # One module to a target. The PUBLIC option is a usage requirement of every
@@ -69,7 +69,8 @@ target_sources(tern PUBLIC FILE_SET CXX_MODULES BASE_DIRS src
 target_compile_features(tern PUBLIC cxx_std_26)
 target_link_libraries(tern PUBLIC alef chevron splice Boost::pfr)
 target_compile_options(tern PUBLIC
-  $<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-fconstexpr-steps=${TERN_CONSTEXPR_STEPS}>)
+  $<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-fconstexpr-steps=${TERN_CONSTEXPR_STEPS}>
+  $<$<AND:$<COMPILE_LANG_AND_ID:CXX,Clang>,$<VERSION_GREATER_EQUAL:$<CXX_COMPILER_VERSION>,23>>:-fno-experimental-new-constant-interpreter>)
 
 # The names the targets used to have, each the one library now.
 add_library(tern::tern ALIAS tern)
