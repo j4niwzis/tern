@@ -3,7 +3,7 @@
   "lock": 1,
   "ports": {
     "alef": {
-      "commit": "a5c4e1849ac4bb2df7fda9aedc2a705a719794ea",
+      "commit": "fffad9b65df34a79a38acea67555e6e6c5ce30a9",
       "url": "https://github.com/j4niwzis/alef.git"
     },
     "boost": {
@@ -21,7 +21,7 @@
       "version": "1.92.0"
     },
     "chevron": {
-      "commit": "d651212b203a4ab70d9c5a51e1b7fe4bd4749b9d",
+      "commit": "e0bf8985c23d0de5d20d1581244210ddac602c86",
       "url": "https://github.com/j4niwzis/chevron.git"
     },
     "cmake-everywhere": {
@@ -32,7 +32,7 @@
       "url": "https://github.com/j4niwzis/googletest-modules.git"
     },
     "splice": {
-      "commit": "6a070665884b39cac2b209d7c14dd91b34d994c6",
+      "commit": "477464d7aa200fec2aebce5daed40a6dbcbb07b1",
       "url": "https://github.com/j4niwzis/splice.git"
     }
   }
